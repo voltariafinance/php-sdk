@@ -5,6 +5,7 @@ namespace Voltaria;
 use Voltaria\Clients\ClientsClient;
 use Voltaria\Sandbox\SandboxClient;
 use Voltaria\Accounts\AccountsClient;
+use Voltaria\BankConnections\BankConnectionsClient;
 use Voltaria\Collections\CollectionsClient;
 use Voltaria\Documents\DocumentsClient;
 use Voltaria\Investors\InvestorsClient;
@@ -16,6 +17,7 @@ use Voltaria\Webhooks\WebhooksClient;
 use Voltaria\Repayments\RepaymentsClient;
 use Voltaria\Tasks\TasksClient;
 use Voltaria\Drawdowns\DrawdownsClient;
+use Voltaria\OnboardingLinks\OnboardingLinksClient;
 use Psr\Http\Client\ClientInterface;
 use Voltaria\Core\Client\RawClient;
 
@@ -35,6 +37,11 @@ class VoltariaClient
      * @var AccountsClient $accounts
      */
     public AccountsClient $accounts;
+
+    /**
+     * @var BankConnectionsClient $bankConnections
+     */
+    public BankConnectionsClient $bankConnections;
 
     /**
      * @var CollectionsClient $collections
@@ -92,6 +99,11 @@ class VoltariaClient
     public DrawdownsClient $drawdowns;
 
     /**
+     * @var OnboardingLinksClient $onboardingLinks
+     */
+    public OnboardingLinksClient $onboardingLinks;
+
+    /**
      * @var array{
      *   baseUrl?: string,
      *   client?: ClientInterface,
@@ -141,6 +153,7 @@ class VoltariaClient
         $this->clients = new ClientsClient($this->client, $this->options);
         $this->sandbox = new SandboxClient($this->client, $this->options);
         $this->accounts = new AccountsClient($this->client, $this->options);
+        $this->bankConnections = new BankConnectionsClient($this->client, $this->options);
         $this->collections = new CollectionsClient($this->client, $this->options);
         $this->documents = new DocumentsClient($this->client, $this->options);
         $this->investors = new InvestorsClient($this->client, $this->options);
@@ -152,5 +165,6 @@ class VoltariaClient
         $this->repayments = new RepaymentsClient($this->client, $this->options);
         $this->tasks = new TasksClient($this->client, $this->options);
         $this->drawdowns = new DrawdownsClient($this->client, $this->options);
+        $this->onboardingLinks = new OnboardingLinksClient($this->client, $this->options);
     }
 }

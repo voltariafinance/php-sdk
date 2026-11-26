@@ -10,4 +10,5 @@ enum WebhookEventTypeEnum: string
     case ClientLimitUpdated = "client.limit.updated";
     case PartnerLimitUpdated = "partner.limit.updated";
     case BankConnectionUpdated = "bank_connection.updated";
+    case BankInsightsUpdated = "bank_insights.updated";
 }

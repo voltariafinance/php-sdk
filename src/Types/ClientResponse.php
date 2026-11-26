@@ -77,6 +77,18 @@ class ClientResponse extends JsonSerializableType
     public ?array $data;
 
     /**
+     * @var ?bool $hasClientPortal Whether this client's partner has a configured client portal
+     */
+    #[JsonProperty('has_client_portal')]
+    public ?bool $hasClientPortal;
+
+    /**
+     * @var ?int $onboardingLinksCount Total number of onboarding links created for this client
+     */
+    #[JsonProperty('onboarding_links_count')]
+    public ?int $onboardingLinksCount;
+
+    /**
      * @param array{
      *   id: string,
      *   createdAt: DateTime,
@@ -89,6 +101,8 @@ class ClientResponse extends JsonSerializableType
      *   companyNumber?: ?string,
      *   limits?: ?array<ClientLimitResponse>,
      *   data?: ?array<string, mixed>,
+     *   hasClientPortal?: ?bool,
+     *   onboardingLinksCount?: ?int,
      * } $values
      */
     public function __construct(
@@ -105,6 +119,8 @@ class ClientResponse extends JsonSerializableType
         $this->status = $values['status'];
         $this->limits = $values['limits'] ?? null;
         $this->data = $values['data'] ?? null;
+        $this->hasClientPortal = $values['hasClientPortal'] ?? null;
+        $this->onboardingLinksCount = $values['onboardingLinksCount'] ?? null;
     }
 
     /**
