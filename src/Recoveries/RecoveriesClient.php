@@ -53,7 +53,7 @@ class RecoveriesClient
     }
 
     /**
-     * Retrieve recoveries recorded against your loans. Supports filtering by client or loan.
+     * Retrieve recoveries recorded against your loans.
      *
      * @param ListRecoveriesRequest $request
      * @param ?array{
@@ -94,7 +94,7 @@ class RecoveriesClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/recoveries",
+                    path: "partner/v2/recoveries",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -143,7 +143,7 @@ class RecoveriesClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/recoveries",
+                    path: "partner/v2/recoveries",
                     method: HttpMethod::POST,
                     body: $request,
                 ),

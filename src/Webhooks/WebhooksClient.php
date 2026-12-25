@@ -89,7 +89,7 @@ class WebhooksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/webhooks/subscriptions",
+                    path: "partner/v2/webhooks/subscriptions",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -138,7 +138,7 @@ class WebhooksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/webhooks/subscriptions",
+                    path: "partner/v2/webhooks/subscriptions",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -187,7 +187,7 @@ class WebhooksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/webhooks/subscriptions/{$webhookId}",
+                    path: "partner/v2/webhooks/subscriptions/{$webhookId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -236,7 +236,7 @@ class WebhooksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/webhooks/subscriptions/{$webhookId}",
+                    path: "partner/v2/webhooks/subscriptions/{$webhookId}",
                     method: HttpMethod::PUT,
                     body: $request,
                 ),
@@ -285,7 +285,7 @@ class WebhooksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/webhooks/subscriptions/{$webhookId}",
+                    path: "partner/v2/webhooks/subscriptions/{$webhookId}",
                     method: HttpMethod::DELETE,
                 ),
                 $options,
@@ -343,7 +343,7 @@ class WebhooksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/webhooks/logs",
+                    path: "partner/v2/webhooks/logs",
                     method: HttpMethod::GET,
                     query: $query,
                 ),

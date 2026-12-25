@@ -5,7 +5,6 @@ namespace Voltaria;
 use Voltaria\Clients\ClientsClient;
 use Voltaria\Sandbox\SandboxClient;
 use Voltaria\Documents\DocumentsClient;
-use Voltaria\Investors\InvestorsClient;
 use Voltaria\Installments\InstallmentsClient;
 use Voltaria\Loans\LoansClient;
 use Voltaria\Partners\PartnersClient;
@@ -33,7 +32,6 @@ class Client
     public ClientsClient $clients;
     public SandboxClient $sandbox;
     public DocumentsClient $documents;
-    public InvestorsClient $investors;
     public InstallmentsClient $installments;
     public LoansClient $loans;
     public PartnersClient $partners;
@@ -71,7 +69,6 @@ class Client
         $this->clients = $this->client->clients;
         $this->sandbox = $this->client->sandbox;
         $this->documents = $this->client->documents;
-        $this->investors = $this->client->investors;
         $this->installments = $this->client->installments;
         $this->loans = $this->client->loans;
         $this->partners = $this->client->partners;

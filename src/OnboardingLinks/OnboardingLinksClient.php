@@ -87,7 +87,7 @@ class OnboardingLinksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/onboarding-links",
+                    path: "partner/v2/clients/{$clientId}/onboarding-links",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -137,7 +137,7 @@ class OnboardingLinksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/onboarding-links",
+                    path: "partner/v2/clients/{$clientId}/onboarding-links",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -187,7 +187,7 @@ class OnboardingLinksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/onboarding-links/{$linkId}",
+                    path: "partner/v2/clients/{$clientId}/onboarding-links/{$linkId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -236,7 +236,7 @@ class OnboardingLinksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/onboarding-links/{$linkId}/cancel",
+                    path: "partner/v2/clients/{$clientId}/onboarding-links/{$linkId}/cancel",
                     method: HttpMethod::POST,
                 ),
                 $options,
@@ -285,7 +285,7 @@ class OnboardingLinksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/onboarding-links/{$linkId}/remind",
+                    path: "partner/v2/clients/{$clientId}/onboarding-links/{$linkId}/remind",
                     method: HttpMethod::POST,
                 ),
                 $options,

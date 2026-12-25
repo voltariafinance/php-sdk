@@ -70,6 +70,24 @@ class BankConnectionAccountResponseBase extends JsonSerializableType
     public ?DateTime $balanceUpdatedAt;
 
     /**
+     * @var ?string $sortCode Sort code as 6 digits; null when the bank did not give it or the connection does not share account details.
+     */
+    #[JsonProperty('sort_code')]
+    public ?string $sortCode;
+
+    /**
+     * @var ?string $accountNumber Full account number; null when the bank did not give it or the connection does not share account details.
+     */
+    #[JsonProperty('account_number')]
+    public ?string $accountNumber;
+
+    /**
+     * @var ?bool $isPayoutAccount True when the sort code and account number match the client's active GBP payout account; false for an account without them.
+     */
+    #[JsonProperty('is_payout_account')]
+    public ?bool $isPayoutAccount;
+
+    /**
      * @param array{
      *   id: string,
      *   name?: ?string,
@@ -81,6 +99,9 @@ class BankConnectionAccountResponseBase extends JsonSerializableType
      *   currentBalance?: ?string,
      *   availableBalance?: ?string,
      *   balanceUpdatedAt?: ?DateTime,
+     *   sortCode?: ?string,
+     *   accountNumber?: ?string,
+     *   isPayoutAccount?: ?bool,
      * } $values
      */
     public function __construct(
@@ -96,6 +117,9 @@ class BankConnectionAccountResponseBase extends JsonSerializableType
         $this->currentBalance = $values['currentBalance'] ?? null;
         $this->availableBalance = $values['availableBalance'] ?? null;
         $this->balanceUpdatedAt = $values['balanceUpdatedAt'] ?? null;
+        $this->sortCode = $values['sortCode'] ?? null;
+        $this->accountNumber = $values['accountNumber'] ?? null;
+        $this->isPayoutAccount = $values['isPayoutAccount'] ?? null;
     }
 
     /**

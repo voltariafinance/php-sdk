@@ -78,7 +78,7 @@ class SandboxClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/sandbox/clients/{$clientId}",
+                    path: "partner/v2/sandbox/clients/{$clientId}",
                     method: HttpMethod::PUT,
                     body: $request,
                 ),
@@ -128,7 +128,7 @@ class SandboxClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/sandbox/loans/{$loanId}",
+                    path: "partner/v2/sandbox/loans/{$loanId}",
                     method: HttpMethod::PUT,
                     body: $request,
                 ),
@@ -177,7 +177,7 @@ class SandboxClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/sandbox/webhooks/trigger",
+                    path: "partner/v2/sandbox/webhooks/trigger",
                     method: HttpMethod::POST,
                     body: $request,
                 ),

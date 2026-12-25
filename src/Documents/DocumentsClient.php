@@ -103,7 +103,7 @@ class DocumentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/documents",
+                    path: "partner/v2/documents",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -174,7 +174,7 @@ class DocumentsClient
             $response = $this->client->sendRequest(
                 new MultipartApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/documents",
+                    path: "partner/v2/documents",
                     method: HttpMethod::POST,
                     query: $query,
                     body: $body,
@@ -223,7 +223,7 @@ class DocumentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/documents/available-categories",
+                    path: "partner/v2/documents/available-categories",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -271,7 +271,7 @@ class DocumentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/documents/{$documentId}",
+                    path: "partner/v2/documents/{$documentId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -318,7 +318,7 @@ class DocumentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/documents/{$documentId}",
+                    path: "partner/v2/documents/{$documentId}",
                     method: HttpMethod::DELETE,
                 ),
                 $options,

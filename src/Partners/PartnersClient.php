@@ -76,7 +76,7 @@ class PartnersClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/partners/available-funding",
+                    path: "partner/v2/partners/available-funding",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -124,7 +124,7 @@ class PartnersClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/partners/data",
+                    path: "partner/v2/partners/data",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -186,7 +186,7 @@ class PartnersClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/partners/waterfalls",
+                    path: "partner/v2/partners/waterfalls",
                     method: HttpMethod::GET,
                     query: $query,
                 ),

@@ -100,7 +100,7 @@ class InstallmentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/installments",
+                    path: "partner/v2/installments",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -149,7 +149,7 @@ class InstallmentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/installments",
+                    path: "partner/v2/installments",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -217,7 +217,7 @@ class InstallmentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/installments/payment-promises",
+                    path: "partner/v2/installments/payment-promises",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -266,7 +266,7 @@ class InstallmentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/installments/payment-promises",
+                    path: "partner/v2/installments/payment-promises",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -315,7 +315,7 @@ class InstallmentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/installments/{$installmentId}",
+                    path: "partner/v2/installments/{$installmentId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -364,7 +364,7 @@ class InstallmentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/installments/{$installmentId}",
+                    path: "partner/v2/installments/{$installmentId}",
                     method: HttpMethod::PUT,
                     body: $request,
                 ),
@@ -413,7 +413,7 @@ class InstallmentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/installments/{$installmentId}",
+                    path: "partner/v2/installments/{$installmentId}",
                     method: HttpMethod::DELETE,
                 ),
                 $options,

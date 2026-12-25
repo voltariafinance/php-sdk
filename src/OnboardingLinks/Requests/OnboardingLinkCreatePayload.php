@@ -31,7 +31,7 @@ class OnboardingLinkCreatePayload extends JsonSerializableType
     public ?OnboardingLinkNewPersonPayload $newPerson;
 
     /**
-     * @var array<value-of<OnboardingLinkStepTypeEnum>> $steps One or more steps to include on the link: `id_verification` and/or `open_banking`.
+     * @var array<value-of<OnboardingLinkStepTypeEnum>> $steps One or more steps to include on the link: `id_verification`, `open_banking` and/or `repayments`.
      */
     #[JsonProperty('steps'), ArrayType(['string'])]
     public array $steps;

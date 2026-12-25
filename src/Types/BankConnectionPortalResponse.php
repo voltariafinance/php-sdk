@@ -44,7 +44,7 @@ class BankConnectionPortalResponse extends JsonSerializableType
     public string $status;
 
     /**
-     * @var ?value-of<BankConnectionStatusReasonEnum> $statusReason Why the connection is not active. One of the following: reauth_required, bank_action_required, no_accounts, consent_expiring, revoked_by_user, gone_at_provider, institution_unsupported
+     * @var ?value-of<BankConnectionStatusReasonEnum> $statusReason Why the connection is not active. One of the following: reauth_required, bank_action_required, no_accounts, consent_expiring, revoked_by_user, gone_at_provider, institution_unsupported, no_longer_needed, not_fixed_in_time
      */
     #[JsonProperty('status_reason')]
     public ?string $statusReason;
@@ -92,7 +92,7 @@ class BankConnectionPortalResponse extends JsonSerializableType
     public ?array $accounts;
 
     /**
-     * @var ?bool $canRefresh True when a refresh link can be created for this connection: its status is login_required, pending_expiration or revoked, or it does not share data the partner now collects (missing_features). Never for a removed or unsupported connection, or one whose removal was asked for.
+     * @var ?bool $canRefresh True when a refresh link can be created for this connection: its status is login_required, pending_expiration or revoked, or it does not share data the partner now collects (missing_features). Never while bank connections are turned off for the partner, nor for a removed or unsupported connection, or one whose removal was asked for.
      */
     #[JsonProperty('can_refresh')]
     public ?bool $canRefresh;

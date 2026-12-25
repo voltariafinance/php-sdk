@@ -1965,7 +1965,7 @@ $client->accounts->createClientAccount(
         'accountHolderName' => 'Acme Ltd',
         'accountHolderType' => AccountHolderTypeEnum::Business->value,
         'currency' => CurrencyEnum::Gbp->value,
-        'sortCode' => '40-47-84',
+        'sortCode' => '404784',
         'accountNumber' => '12345678',
     ]),
 );
@@ -2023,7 +2023,7 @@ $client->accounts->createClientAccount(
 <dl>
 <dd>
 
-**$sortCode:** `?string` — Sort code (required for GBP).
+**$sortCode:** `?string` — Sort code (required for GBP): 6 digits; hyphens, spaces and dots are removed.
     
 </dd>
 </dl>
@@ -2031,7 +2031,7 @@ $client->accounts->createClientAccount(
 <dl>
 <dd>
 
-**$accountNumber:** `?string` — Account number (required for GBP and USD).
+**$accountNumber:** `?string` — Account number (required for GBP and USD). For GBP, hyphens, spaces and dots are removed when 8 digits remain.
     
 </dd>
 </dl>
@@ -2039,7 +2039,7 @@ $client->accounts->createClientAccount(
 <dl>
 <dd>
 
-**$iban:** `?string` — IBAN (required for EUR, CZK, PLN).
+**$iban:** `?string` — IBAN (required for EUR, CZK, PLN); saved without spaces, in upper case.
     
 </dd>
 </dl>
@@ -2757,7 +2757,7 @@ $client->bankConnections->exportClientBankTransactions(
 <dl>
 <dd>
 
-The daily balance readings of the client's accounts.
+The client's daily balances, worked out from transactions.
 </dd>
 </dl>
 </dd>
@@ -3463,543 +3463,6 @@ $client->documents->deleteDocument(
 <dd>
 
 **$documentId:** `string` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Investors
-<details><summary><code>$client-&gt;investors-&gt;investorListClients($request) -> ?PaginatedResponseClientInvestorResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve all clients with at least one loan funded by this investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->investors->investorListClients(
-    new InvestorListClientsRequest([]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$page:** `?int` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$pageSize:** `?int` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$orderBy:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$q:** `?string` — Query string for filtering. Format: "field:operator:value;...". Supported fields: id, name, correlation_id, company_number, status. Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;investors-&gt;investorGetClient($clientId) -> ?ClientInvestorResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a specific client that has a loan funded by this investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->investors->investorGetClient(
-    'client_id',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$clientId:** `string` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;investors-&gt;investorListLoans($request) -> ?PaginatedResponseLoanInvestorResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve all loans funded by the current investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->investors->investorListLoans(
-    new InvestorListLoansRequest([]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$page:** `?int` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$pageSize:** `?int` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$clientId:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$orderBy:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$q:** `?string` — Query string for filtering. Format: "field:operator:value;...". Supported fields: id, partner_id, client_id, status, loan_date, currency, partner.name, client.name. Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;investors-&gt;investorGetLoan($loanId) -> ?LoanResponseWithInstallments</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a specific loan funded by the current investor, with its installments.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->investors->investorGetLoan(
-    'loan_id',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$loanId:** `string` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;investors-&gt;investorListInstallments($request) -> ?PaginatedResponseInstallmentResponseWithClientInfo</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve all installments for loans funded by the current investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->investors->investorListInstallments(
-    new InvestorListInstallmentsRequest([]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$page:** `?int` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$pageSize:** `?int` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$clientId:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$loanId:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$orderBy:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$q:** `?string` — Query string for filtering. Format: "field:operator:value;...". Supported fields: id, client_id, loan_id, status, client.name, expected_repayment_at. Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;investors-&gt;investorGetInstallment($installmentId) -> ?InstallmentResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a specific installment for a loan funded by the current investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->investors->investorGetInstallment(
-    'installment_id',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$installmentId:** `string` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;investors-&gt;investorListRepayments($request) -> ?PaginatedResponseRepaymentResponseWithClientInfo</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve all repayment logs for loans funded by the current investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->investors->investorListRepayments(
-    new InvestorListRepaymentsRequest([]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$clientId:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$loanId:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$installmentId:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$page:** `?int` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$pageSize:** `?int` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$orderBy:** `?string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$q:** `?string` — Query string for filtering. Format: "field:operator:value;...". Supported fields: id, client_id, loan_id, installment_id, created_at, client.name, client.correlation_id. Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
     
 </dd>
 </dl>
@@ -5572,7 +5035,7 @@ $client->partners->listPartnerWaterfalls(
 <dl>
 <dd>
 
-Retrieve recoveries recorded against your loans. Supports filtering by client or loan.
+Retrieve recoveries recorded against your loans.
 </dd>
 </dl>
 </dd>
@@ -6234,7 +5697,7 @@ $client->webhooks->listWebhookLogs(
 <dl>
 <dd>
 
-Retrieve all repayments made under your partner account. Supports filtering by client, loan, or installments.
+Retrieve all repayments made under your partner account.
 </dd>
 </dl>
 </dd>
@@ -7233,7 +6696,7 @@ $client->drawdowns->listDrawdowns(
 <dl>
 <dd>
 
-**$q:** `?string` — Query string for filtering. Format: "field:operator:value;...". Supported fields: . Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
+**$q:** `?string` — Query string for filtering. Format: "field:operator:value;...". Supported fields: id, status, currency, amount, drawdown_date, created_at, updated_at. Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
     
 </dd>
 </dl>
@@ -7564,7 +7027,7 @@ $client->onboardingLinks->partnerCreateClientOnboardingLink(
 <dl>
 <dd>
 
-**$steps:** `array` — One or more steps to include on the link: `id_verification` and/or `open_banking`.
+**$steps:** `array` — One or more steps to include on the link: `id_verification`, `open_banking` and/or `repayments`.
     
 </dd>
 </dl>

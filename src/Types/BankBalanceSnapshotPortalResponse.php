@@ -8,7 +8,7 @@ use DateTime;
 use Voltaria\Core\Types\Date;
 
 /**
- * A daily balance reading as partners see it.
+ * A daily balance as partners see it.
  */
 class BankBalanceSnapshotPortalResponse extends JsonSerializableType
 {
@@ -25,13 +25,13 @@ class BankBalanceSnapshotPortalResponse extends JsonSerializableType
     public string $accountId;
 
     /**
-     * @var ?string $currentBalance Posted balance as last reported by the bank; pending transactions are not included.
+     * @var ?string $currentBalance End-of-day posted balance worked out from transactions; pending transactions are not included.
      */
     #[JsonProperty('current_balance')]
     public ?string $currentBalance;
 
     /**
-     * @var ?string $availableBalance Amount available to spend.
+     * @var ?string $availableBalance Amount available to spend; only on days the bank reported one.
      */
     #[JsonProperty('available_balance')]
     public ?string $availableBalance;
@@ -43,7 +43,7 @@ class BankBalanceSnapshotPortalResponse extends JsonSerializableType
     public ?string $currency;
 
     /**
-     * @var DateTime $checkedAt When the balance was read at the bank.
+     * @var DateTime $checkedAt The day this balance is for, at 00:00 UTC.
      */
     #[JsonProperty('checked_at'), Date(Date::TYPE_DATETIME)]
     public DateTime $checkedAt;

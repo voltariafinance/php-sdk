@@ -105,7 +105,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans/review-requests",
+                    path: "partner/v2/loans/review-requests",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -154,7 +154,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans/review-requests",
+                    path: "partner/v2/loans/review-requests",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -203,7 +203,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans/review-requests/{$requestId}",
+                    path: "partner/v2/loans/review-requests/{$requestId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -267,7 +267,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans",
+                    path: "partner/v2/loans",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -316,7 +316,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans",
+                    path: "partner/v2/loans",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -365,7 +365,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans/{$loanId}",
+                    path: "partner/v2/loans/{$loanId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -413,7 +413,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans/{$loanId}",
+                    path: "partner/v2/loans/{$loanId}",
                     method: HttpMethod::DELETE,
                 ),
                 $options,
@@ -462,7 +462,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans/{$loanId}/calculate-settlement",
+                    path: "partner/v2/loans/{$loanId}/calculate-settlement",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -511,7 +511,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans/bulk",
+                    path: "partner/v2/loans/bulk",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -560,7 +560,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans/bulk/{$taskId}",
+                    path: "partner/v2/loans/bulk/{$taskId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -609,7 +609,7 @@ class LoansClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/loans/{$loanId}/set-default",
+                    path: "partner/v2/loans/{$loanId}/set-default",
                     method: HttpMethod::POST,
                     body: $request,
                 ),

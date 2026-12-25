@@ -113,7 +113,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients",
+                    path: "partner/v2/clients",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -162,7 +162,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients",
+                    path: "partner/v2/clients",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -211,7 +211,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/data",
+                    path: "partner/v2/clients/data",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -276,7 +276,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/limit-requests",
+                    path: "partner/v2/clients/limit-requests",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -325,7 +325,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/limit-requests",
+                    path: "partner/v2/clients/limit-requests",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -374,7 +374,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/limit-requests/{$requestId}",
+                    path: "partner/v2/clients/limit-requests/{$requestId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -429,7 +429,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/onboarding",
+                    path: "partner/v2/clients/onboarding",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -478,7 +478,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/onboarding/{$clientId}/approve",
+                    path: "partner/v2/clients/onboarding/{$clientId}/approve",
                     method: HttpMethod::POST,
                 ),
                 $options,
@@ -526,7 +526,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/onboarding/{$clientId}/reject",
+                    path: "partner/v2/clients/onboarding/{$clientId}/reject",
                     method: HttpMethod::POST,
                 ),
                 $options,
@@ -588,7 +588,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/users",
+                    path: "partner/v2/clients/{$clientId}/users",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -638,7 +638,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/users",
+                    path: "partner/v2/clients/{$clientId}/users",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -701,7 +701,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/waivers",
+                    path: "partner/v2/clients/{$clientId}/waivers",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -764,7 +764,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/limits",
+                    path: "partner/v2/clients/{$clientId}/limits",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -827,7 +827,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/counterparties",
+                    path: "partner/v2/clients/{$clientId}/counterparties",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -877,7 +877,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/counterparties",
+                    path: "partner/v2/clients/{$clientId}/counterparties",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -928,7 +928,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/counterparties/{$counterpartyId}",
+                    path: "partner/v2/clients/{$clientId}/counterparties/{$counterpartyId}",
                     method: HttpMethod::PATCH,
                     body: $request,
                 ),
@@ -977,7 +977,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}",
+                    path: "partner/v2/clients/{$clientId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -1025,7 +1025,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}",
+                    path: "partner/v2/clients/{$clientId}",
                     method: HttpMethod::DELETE,
                 ),
                 $options,
@@ -1081,7 +1081,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/checklist-summaries",
+                    path: "partner/v2/clients/{$clientId}/checklist-summaries",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -1143,7 +1143,7 @@ class ClientsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/client-counterparties",
+                    path: "partner/v2/client-counterparties",
                     method: HttpMethod::GET,
                     query: $query,
                 ),

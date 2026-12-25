@@ -90,7 +90,7 @@ class DrawdownsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/drawdowns",
+                    path: "partner/v2/drawdowns",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -139,7 +139,7 @@ class DrawdownsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/drawdowns",
+                    path: "partner/v2/drawdowns",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -202,7 +202,7 @@ class DrawdownsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/drawdowns/{$drawdownId}/checklists",
+                    path: "partner/v2/drawdowns/{$drawdownId}/checklists",
                     method: HttpMethod::GET,
                     query: $query,
                 ),

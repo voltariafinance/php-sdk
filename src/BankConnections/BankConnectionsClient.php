@@ -81,7 +81,7 @@ class BankConnectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/bank-connections/links",
+                    path: "partner/v2/clients/{$clientId}/bank-connections/links",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -129,7 +129,7 @@ class BankConnectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/bank-connections/links",
+                    path: "partner/v2/clients/{$clientId}/bank-connections/links",
                     method: HttpMethod::POST,
                 ),
                 $options,
@@ -177,7 +177,7 @@ class BankConnectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/bank-connections",
+                    path: "partner/v2/clients/{$clientId}/bank-connections",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -226,7 +226,7 @@ class BankConnectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/bank-connections/{$connectionId}/links",
+                    path: "partner/v2/clients/{$clientId}/bank-connections/{$connectionId}/links",
                     method: HttpMethod::POST,
                 ),
                 $options,
@@ -274,7 +274,7 @@ class BankConnectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/bank-reports",
+                    path: "partner/v2/clients/{$clientId}/bank-reports",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -323,7 +323,7 @@ class BankConnectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/bank-reports/{$reportId}",
+                    path: "partner/v2/clients/{$clientId}/bank-reports/{$reportId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -371,7 +371,7 @@ class BankConnectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/bank-insights",
+                    path: "partner/v2/clients/{$clientId}/bank-insights",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -436,7 +436,7 @@ class BankConnectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/bank-transactions",
+                    path: "partner/v2/clients/{$clientId}/bank-transactions",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -496,7 +496,7 @@ class BankConnectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/bank-transactions/export",
+                    path: "partner/v2/clients/{$clientId}/bank-transactions/export",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -517,7 +517,7 @@ class BankConnectionsClient
     }
 
     /**
-     * The daily balance readings of the client's accounts.
+     * The client's daily balances, worked out from transactions.
      *
      * @param string $clientId
      * @param ListClientBankBalanceSnapshotsRequest $request
@@ -553,7 +553,7 @@ class BankConnectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/bank-balance-snapshots",
+                    path: "partner/v2/clients/{$clientId}/bank-balance-snapshots",
                     method: HttpMethod::GET,
                     query: $query,
                 ),

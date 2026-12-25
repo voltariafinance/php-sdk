@@ -110,7 +110,7 @@ class TasksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/tasks",
+                    path: "partner/v2/tasks",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -159,7 +159,7 @@ class TasksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/tasks",
+                    path: "partner/v2/tasks",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -208,7 +208,7 @@ class TasksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/tasks/{$taskId}",
+                    path: "partner/v2/tasks/{$taskId}",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -257,7 +257,7 @@ class TasksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/tasks/{$taskId}/status",
+                    path: "partner/v2/tasks/{$taskId}/status",
                     method: HttpMethod::PATCH,
                     body: $request,
                 ),
@@ -317,7 +317,7 @@ class TasksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/tasks/{$taskId}/status-history",
+                    path: "partner/v2/tasks/{$taskId}/status-history",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -380,7 +380,7 @@ class TasksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/tasks/{$taskId}/notes",
+                    path: "partner/v2/tasks/{$taskId}/notes",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -430,7 +430,7 @@ class TasksClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/tasks/{$taskId}/notes",
+                    path: "partner/v2/tasks/{$taskId}/notes",
                     method: HttpMethod::POST,
                     body: $request,
                 ),

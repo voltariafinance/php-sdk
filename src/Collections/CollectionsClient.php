@@ -90,7 +90,7 @@ class CollectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/collection-actions",
+                    path: "partner/v2/collection-actions",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -167,7 +167,7 @@ class CollectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/collection-actions/logs",
+                    path: "partner/v2/collection-actions/logs",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -217,7 +217,7 @@ class CollectionsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/collection-actions/logs/{$logId}",
+                    path: "partner/v2/collection-actions/logs/{$logId}",
                     method: HttpMethod::PATCH,
                     body: $request,
                 ),

@@ -16,13 +16,13 @@ class OnboardingLinkStepResponse extends JsonSerializableType
     public string $id;
 
     /**
-     * @var value-of<OnboardingLinkStepTypeEnum> $stepType Kind of step: `id_verification` or `open_banking`.
+     * @var value-of<OnboardingLinkStepTypeEnum> $stepType Kind of step: `id_verification`, `open_banking` or `repayments`.
      */
     #[JsonProperty('step_type')]
     public string $stepType;
 
     /**
-     * @var value-of<OnboardingLinkStepActionEnum> $action Specific action for the step: `verify_id`, `connect_bank`, or `reconnect_bank`.
+     * @var value-of<OnboardingLinkStepActionEnum> $action Specific action for the step: `verify_id`, `connect_bank`, `reconnect_bank`, `set_up_vrp` or `set_up_direct_debit`.
      */
     #[JsonProperty('action')]
     public string $action;

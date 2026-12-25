@@ -56,7 +56,7 @@ class RepaymentsClient
     }
 
     /**
-     * Retrieve all repayments made under your partner account. Supports filtering by client, loan, or installments.
+     * Retrieve all repayments made under your partner account.
      *
      * @param ListRepaymentLogsRequest $request
      * @param ?array{
@@ -100,7 +100,7 @@ class RepaymentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/repayments",
+                    path: "partner/v2/repayments",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -159,7 +159,7 @@ class RepaymentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/repayments",
+                    path: "partner/v2/repayments",
                     method: HttpMethod::POST,
                     query: $query,
                     body: $request,
@@ -209,7 +209,7 @@ class RepaymentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/repayments/bulk",
+                    path: "partner/v2/repayments/bulk",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -258,7 +258,7 @@ class RepaymentsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/repayments/bulk/{$taskId}",
+                    path: "partner/v2/repayments/bulk/{$taskId}",
                     method: HttpMethod::GET,
                 ),
                 $options,

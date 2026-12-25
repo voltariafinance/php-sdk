@@ -36,19 +36,19 @@ class PartnerClientAccountCreateRequest extends JsonSerializableType
     public string $currency;
 
     /**
-     * @var ?string $sortCode Sort code (required for GBP).
+     * @var ?string $sortCode Sort code (required for GBP): 6 digits; hyphens, spaces and dots are removed.
      */
     #[JsonProperty('sort_code')]
     public ?string $sortCode;
 
     /**
-     * @var ?string $accountNumber Account number (required for GBP and USD).
+     * @var ?string $accountNumber Account number (required for GBP and USD). For GBP, hyphens, spaces and dots are removed when 8 digits remain.
      */
     #[JsonProperty('account_number')]
     public ?string $accountNumber;
 
     /**
-     * @var ?string $iban IBAN (required for EUR, CZK, PLN).
+     * @var ?string $iban IBAN (required for EUR, CZK, PLN); saved without spaces, in upper case.
      */
     #[JsonProperty('iban')]
     public ?string $iban;

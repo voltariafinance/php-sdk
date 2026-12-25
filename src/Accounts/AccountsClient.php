@@ -77,7 +77,7 @@ class AccountsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/accounts/fields",
+                    path: "partner/v2/clients/{$clientId}/accounts/fields",
                     method: HttpMethod::GET,
                 ),
                 $options,
@@ -136,7 +136,7 @@ class AccountsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/accounts",
+                    path: "partner/v2/clients/{$clientId}/accounts",
                     method: HttpMethod::GET,
                     query: $query,
                 ),
@@ -186,7 +186,7 @@ class AccountsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/accounts",
+                    path: "partner/v2/clients/{$clientId}/accounts",
                     method: HttpMethod::POST,
                     body: $request,
                 ),
@@ -236,7 +236,7 @@ class AccountsClient
             $response = $this->client->sendRequest(
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Sandbox->value,
-                    path: "v2/clients/{$clientId}/accounts/{$accountId}",
+                    path: "partner/v2/clients/{$clientId}/accounts/{$accountId}",
                     method: HttpMethod::GET,
                 ),
                 $options,

@@ -143,6 +143,12 @@ class LoanResponseWithClientInfo extends JsonSerializableType
     public ?string $remainingAmount;
 
     /**
+     * @var ?value-of<CollectionMethodEnum> $collectionMethod How the loan's installments are collected. One of the following: vrp, direct_debit
+     */
+    #[JsonProperty('collection_method')]
+    public ?string $collectionMethod;
+
+    /**
      * @param array{
      *   id: string,
      *   createdAt: DateTime,
@@ -166,6 +172,7 @@ class LoanResponseWithClientInfo extends JsonSerializableType
      *   data?: ?array<string, mixed>,
      *   outstandingPrincipal?: ?string,
      *   remainingAmount?: ?string,
+     *   collectionMethod?: ?value-of<CollectionMethodEnum>,
      * } $values
      */
     public function __construct(
@@ -193,6 +200,7 @@ class LoanResponseWithClientInfo extends JsonSerializableType
         $this->client = $values['client'];
         $this->outstandingPrincipal = $values['outstandingPrincipal'] ?? null;
         $this->remainingAmount = $values['remainingAmount'] ?? null;
+        $this->collectionMethod = $values['collectionMethod'] ?? null;
     }
 
     /**

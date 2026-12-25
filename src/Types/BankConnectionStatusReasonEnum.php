@@ -11,4 +11,6 @@ enum BankConnectionStatusReasonEnum: string
     case RevokedByUser = "revoked_by_user";
     case GoneAtProvider = "gone_at_provider";
     case InstitutionUnsupported = "institution_unsupported";
+    case NoLongerNeeded = "no_longer_needed";
+    case NotFixedInTime = "not_fixed_in_time";
 }

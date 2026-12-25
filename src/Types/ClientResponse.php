@@ -89,6 +89,12 @@ class ClientResponse extends JsonSerializableType
     public ?int $onboardingLinksCount;
 
     /**
+     * @var bool $smsOptedOut Whether SMS to this client are turned off
+     */
+    #[JsonProperty('sms_opted_out')]
+    public bool $smsOptedOut;
+
+    /**
      * @param array{
      *   id: string,
      *   createdAt: DateTime,
@@ -97,6 +103,7 @@ class ClientResponse extends JsonSerializableType
      *   type: value-of<ClientTypeEnum>,
      *   jurisdiction: value-of<JurisdictionEnum>,
      *   status: value-of<ClientStatusEnum>,
+     *   smsOptedOut: bool,
      *   correlationId?: ?string,
      *   companyNumber?: ?string,
      *   limits?: ?array<ClientLimitResponse>,
@@ -121,6 +128,7 @@ class ClientResponse extends JsonSerializableType
         $this->data = $values['data'] ?? null;
         $this->hasClientPortal = $values['hasClientPortal'] ?? null;
         $this->onboardingLinksCount = $values['onboardingLinksCount'] ?? null;
+        $this->smsOptedOut = $values['smsOptedOut'];
     }
 
     /**

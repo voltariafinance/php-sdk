@@ -8,7 +8,6 @@ use Voltaria\Accounts\AccountsClient;
 use Voltaria\BankConnections\BankConnectionsClient;
 use Voltaria\Collections\CollectionsClient;
 use Voltaria\Documents\DocumentsClient;
-use Voltaria\Investors\InvestorsClient;
 use Voltaria\Installments\InstallmentsClient;
 use Voltaria\Loans\LoansClient;
 use Voltaria\Partners\PartnersClient;
@@ -52,11 +51,6 @@ class VoltariaClient
      * @var DocumentsClient $documents
      */
     public DocumentsClient $documents;
-
-    /**
-     * @var InvestorsClient $investors
-     */
-    public InvestorsClient $investors;
 
     /**
      * @var InstallmentsClient $installments
@@ -156,7 +150,6 @@ class VoltariaClient
         $this->bankConnections = new BankConnectionsClient($this->client, $this->options);
         $this->collections = new CollectionsClient($this->client, $this->options);
         $this->documents = new DocumentsClient($this->client, $this->options);
-        $this->investors = new InvestorsClient($this->client, $this->options);
         $this->installments = new InstallmentsClient($this->client, $this->options);
         $this->loans = new LoansClient($this->client, $this->options);
         $this->partners = new PartnersClient($this->client, $this->options);
